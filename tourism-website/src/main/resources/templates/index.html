@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find your next getaway with Roamly tours across India.">
+    <title>Roamly | Find your next escape</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/" aria-label="Roamly home"><span class="brand-mark">R</span> roamly</a>
+    <nav aria-label="Main navigation">
+        <a href="#tours">Explore tours</a>
+        <a href="#about">Why Roamly</a>
+    </nav>
+    <a class="header-cta" href="#tours">Plan a trip <span aria-hidden="true">↗</span></a>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT STORY STARTS HERE</p>
+            <h1>Find your<br>kind of <span>away.</span></h1>
+            <p class="hero-copy">Thoughtful trips, local stories, and the freedom to explore at your own pace.</p>
+            <a class="primary-button" href="#tours">Explore destinations <span aria-hidden="true">→</span></a>
+            <div class="hero-note">
+                <div class="avatar-stack" aria-hidden="true"><span>☺</span><span>☺</span><span>☺</span></div>
+                <p><strong>2,400+ happy travelers</strong><br>made memories with us</p>
+            </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A traveler enjoying a mountain landscape">
+            <div class="floating-card"><span class="sun-icon">☀</span><span><strong>Go somewhere</strong><br>that feels like you.</span></div>
+            <span class="hero-caption">01 / TAKE THE SCENIC ROUTE</span>
+        </div>
+    </section>
+
+    <section class="tour-section" id="tours">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">A FEW PLACES TO BEGIN</p>
+                <h2>Trips worth taking.</h2>
+            </div>
+            <p class="section-intro">Small-group adventures, made memorable by the people and places along the way.</p>
+        </div>
+        <div class="tour-grid">
+            <article class="tour-card" th:each="tour : ${tours}">
+                <div class="tour-image">
+                    <img th:src="${tour.imageUrl}" th:alt="${tour.destination}" loading="lazy">
+                    <span class="duration" th:text="${tour.duration}">3 days</span>
+                </div>
+                <div class="tour-details">
+                    <p class="destination" th:text="${tour.destination}">Destination</p>
+                    <h3 th:text="${tour.name}">Tour name</h3>
+                    <p class="tour-description" th:text="${tour.description}">Tour description</p>
+                    <div class="tour-footer">
+                        <p>From <strong th:text="${tour.price}">₹0</strong> <span>/ person</span></p>
+                        <a th:href="'mailto:hello@roamly.example?subject=' + ${tour.name}" th:aria-label="'Ask about ' + ${tour.name}">↗</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-strip" id="about">
+        <span class="about-icon" aria-hidden="true">✳</span>
+        <p><strong>Travel a little closer.</strong> We partner with local guides and small businesses to make every trip count.</p>
+        <a href="mailto:hello@roamly.example">Get to know us <span aria-hidden="true">→</span></a>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand" href="/"><span class="brand-mark">R</span> roamly</a>
+    <p>Go well. Come back with stories.</p>
+    <span>© 2026 Roamly Travel</span>
+</footer>
+</body>
+</html>
