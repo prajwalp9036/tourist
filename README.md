@@ -1,3 +1,3 @@
 # tourist
 tourist website in java
-this is very usefull
+this is very usefull to search trip
